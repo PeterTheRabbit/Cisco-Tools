@@ -1,0 +1,54 @@
+{
+  "name": "Example-GP",
+  "splashAuthSettings": "bypass",
+  "bandwidth": {
+    "settings": "network default"
+  },
+  "firewallAndTrafficShaping": {
+    "settings": "custom",
+    "l3FirewallRules": [
+      {
+        "comment": "DNS",
+        "policy": "allow",
+        "protocol": "udp",
+        "destPort": "53",
+        "destCidr": "8.8.8.8"
+      },
+      {
+        "comment": "RFC1918",
+        "policy": "deny",
+        "protocol": "any",
+        "destPort": "any",
+        "destCidr": "10.0.0.0/8"
+      },
+      {
+        "comment": "RFC1918",
+        "policy": "deny",
+        "protocol": "any",
+        "destPort": "any",
+        "destCidr": "192.168.0.0/16"
+      },
+      {
+        "comment": "RFC1918",
+        "policy": "deny",
+        "protocol": "any",
+        "destPort": "any",
+        "destCidr": "172.16.0.0/12"
+      }
+    ]
+  },
+  "contentFiltering": {
+    "allowedUrlPatterns": {
+      "settings": "network default",
+      "patterns": []
+    },
+    "blockedUrlPatterns": {
+      "settings": "network default",
+      "patterns": []
+    },
+    "blockedUrlCategories": {
+      "settings": "network default",
+      "categories": []
+    }
+  }
+}
